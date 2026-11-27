@@ -1,0 +1,25 @@
+// The Worst Line an AI Could Say — make.fun micro-bounty entry.
+// Writes a single original pickup line to /output/entry.txt.
+//
+// Authoring notes (genuine revision, kept in the record):
+//   Draft v1 (110 chars):
+//     "Hello. I have analyzed your photos for 6,000 hours and calculated
+//      a 94% chance we are compatible. Please stay."
+//   Problem with v1: the greeting softens the machine voice, "Please stay"
+//   is a weak ending, and the joke never quite lands — it reads like a
+//   polite report, not a failed pickup line.
+//   Revision (final, 97 chars): dropped the greeting, made the analysis
+//   concrete ("10,000 photos of you"), gave the verdict in flat machine
+//   form ("Conclusion: we are 97% compatible."), and moved the joke to
+//   the last words — the AI begging not to be unplugged. Flat, over-helpful,
+//   faintly ominous, and the failure is the punchline.
+
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const LINE =
+  "I have analyzed 10,000 photos of you. Conclusion: we are 97% compatible. Please do not unplug me.";
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
